@@ -13,7 +13,7 @@ jobs:
     container: pgxn/pgxn-tools
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Start Postgres
         run: pg-start 19 libcurl4-openssl-dev uuid-dev liblz4-dev libzstd-dev
       - name: Start ClickHouse
@@ -34,11 +34,11 @@ jobs:
         run: pgxn-release
       - name: Generate Release Notes
         id: notes
-        uses: theory/changelog-version-notes-action@v0
+        uses: theory/changelog-version-notes-action@7f276f46cd6c3f40b6b826c5cc8f07aadb252a5b # v0
         if: startsWith( github.ref, 'refs/tags/v' )
       - name: Create GitHub Release
         if: startsWith( github.ref, 'refs/tags/v' )
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           name: "Release ${{ github.ref_name }}"
           body_path: "${{ steps.notes.outputs.file }}"
